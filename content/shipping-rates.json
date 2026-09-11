@@ -1,0 +1,32 @@
+{
+  "provider": "PostNord",
+  "service": "Postpaket / Service Point",
+  "currency": "SEK",
+  "effectiveDate": "2026-05-04",
+  "sourceUrl": "https://www.postnord.se/privat/priser-och-villkor/portotabeller/portotabell-paket",
+  "note": "Reference rates for direct-paying customers. The final checkout rate must be checked against the destination, packed weight, dimensions, and current PostNord price before launch.",
+  "regions": [
+    {
+      "id": "sweden",
+      "name": "Sweden",
+      "bookingMethod": "PostNord service point",
+      "rates": [
+        { "maxWeightKg": 1, "priceSek": 115 },
+        { "maxWeightKg": 2, "priceSek": 154 },
+        { "maxWeightKg": 3, "priceSek": 170 },
+        { "maxWeightKg": 5, "priceSek": 201 }
+      ]
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "bookingMethod": "Buy postage at postnord.se",
+      "rates": [
+        { "maxWeightKg": 1, "priceSek": 328 },
+        { "maxWeightKg": 2, "priceSek": 373 },
+        { "maxWeightKg": 3, "priceSek": 416 },
+        { "maxWeightKg": 5, "priceSek": 506 }
+      ]
+    }
+  ]
+}

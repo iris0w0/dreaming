@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Iris portfolio + Snugspell Studio
 
-## Getting Started
+This Next.js project uses Snugspell Studio as the main website and keeps Iris’s existing personal portfolio as a separate click-through area.
 
-First, run the development server:
+## Main routes
+
+- `/` — Snugspell Studio home
+- `/portfolio` — Iris’s personal portfolio
+- `/studio` — alternate route to the Snugspell Studio home
+- `/studio/shop` — collection preview and future checkout links
+- `/studio/shop/[slug]` — full product detail pages
+- `/studio/policies` — shipping, returns, sales terms, product notice, and privacy draft
+- `/studio/admin` — private, password-protected catalog drafting tool (intentionally omitted from public navigation)
+
+## Local development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Catalog workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The public studio pages read products from `content/studio-products.json`. The catalog manager can draft, preview, and export a replacement file with that exact name.
 
-## Learn More
+1. Add `ADMIN_USER` and `ADMIN_PASSWORD` to `.env.local` for local use, and configure the same variables in Vercel before using the production catalog manager. The manager is disabled in every environment when either value is missing.
+2. Open `/studio/admin`, edit the catalog, and choose **Save drafts** to retain work in that browser.
+3. Choose **Export JSON** and replace `content/studio-products.json` with the exported file.
+4. Commit and push the change. The existing GitHub → Vercel workflow publishes the catalog update.
 
-To learn more about Next.js, take a look at the following resources:
+The manager never stores customer details, payment details, or secrets. In production it is disabled with a `503` response until both admin variables are configured.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checkout recommendation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The product model accepts either a Stripe Payment Link or a marketplace listing URL in `paymentUrl`. Stripe Payment Links are the recommended first step because they have no monthly platform fee in Sweden, can collect delivery addresses, and can offer configured shipping rates. A Tradera listing can be used instead for products where marketplace discovery is more important.
 
-## Deploy on Vercel
+Product name, price, card and full descriptions, cover image, gallery, materials, dimensions, preparation time, care instructions, safety notice, packed weight, availability, made-to-order status, and checkout link are editable in the catalog manager. Draft products are excluded from public pages.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Public pages do not display a postage table. The exact delivery option and price must be configured in the chosen checkout so that it appears only after the customer supplies a delivery address. `content/shipping-rates.json` remains an internal PostNord reference for that checkout configuration.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Only set a product to `available` after its price, product/safety information, fulfilment time, shipping countries, and payment link have been verified.
+
+## Before opening the shop
+
+Verify the supplied business and VAT details, public return address, and policies with a Swedish/EU ecommerce professional. Confirm current PostNord prices and Stripe shipping settings, define fulfilment times, and add product-specific material, dimension, care, safety, and manufacturer information.
+
+## Validation
+
+Run the production build:
+
+```bash
+npm run build
+```
+
+See `TEST_REPORT.md` for the latest completed checks.
