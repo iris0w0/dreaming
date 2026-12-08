@@ -561,3 +561,7 @@ html, body {
 @media (max-width: 860px) {
   .studio-gallery-slide { aspect-ratio: 1 / 1; }
 }
+
+/* Markets not confirmed yet */
+.studio-event-list li.studio-event-tbc { background: rgba(255, 255, 255, .55); box-shadow: none; border: 2px dashed rgba(0, 0, 0, .18); }
+.studio-event-tbc-label { font-size: .95rem; font-weight: 700; opacity: .6; }

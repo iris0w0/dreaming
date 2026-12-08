@@ -3,5 +3,39 @@
     "name": "Julmarknad i Lidingö Centrum",
     "startDate": "2026-12-12",
     "place": "Lidingö Centrum, Lidingö"
+  },
+  {
+    "name": "Comic Con Stockholm Summer",
+    "startDate": "2027-05-08",
+    "endDate": "2027-05-09",
+    "place": "Kistamässan, Stockholm",
+    "tbc": true
+  },
+  {
+    "name": "Alby Vattenfestival",
+    "startDate": "2027-06-24",
+    "endDate": "2027-06-27",
+    "place": "Albysjön, Botkyrka"
+  },
+  {
+    "name": "NärCon Sommar",
+    "dateText": "July 2027",
+    "sortDate": "2027-07-31",
+    "place": "Linköping University, Linköping",
+    "tbc": true
+  },
+  {
+    "name": "Comic Con Stockholm Winter",
+    "dateText": "Autumn 2027",
+    "sortDate": "2027-11-15",
+    "place": "Stockholm",
+    "tbc": true
+  },
+  {
+    "name": "DreamHack Stockholm",
+    "dateText": "Late 2027",
+    "sortDate": "2027-12-15",
+    "place": "Stockholm",
+    "tbc": true
   }
 ]

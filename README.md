@@ -30,6 +30,12 @@ Open `http://localhost:3000`.
 
   `endDate`, `time` and `url` are optional. Past events disappear from the home page automatically (the page re-renders hourly).
 
+  If the dates aren't announced yet, use `dateText` instead of `startDate`, plus a `sortDate` that sets the order and the day the entry stops showing. Add `"tbc": true` for events you haven't confirmed; they show "(TBC)" and a dashed outline:
+
+  ```json
+  { "name": "DreamHack Stockholm", "dateText": "Late 2027", "sortDate": "2027-12-15", "place": "Stockholm", "tbc": true }
+  ```
+
 ## Crochet photo gallery
 
 The swipeable gallery next to the commission text reads `content/studio-gallery.json`. To add a photo, put it in `public/images/` and add an entry:

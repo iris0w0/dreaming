@@ -44,22 +44,37 @@ export const studioDetails = {
 };
 
 /**
- * Markets and fairs, edited in content/studio-events.json.
- * Dates are YYYY-MM-DD. `endDate` is only needed for events longer than one day;
- * `time` and `url` are optional.
+ * Markets and fairs, edited in content/studio-events.json. Dates are YYYY-MM-DD.
+ *
+ * - Known dates: give `startDate` (and `endDate` for events longer than one day).
+ * - Dates not announced yet: give `dateText` (e.g. "July 2027") instead, plus
+ *   `sortDate`, which sets the order and the day the entry stops showing.
+ * - `tbc: true` marks an event you might do but haven't confirmed; it shows "(TBC)".
+ * - `time` and `url` are optional.
  */
 export type StudioEvent = {
   name: string;
-  startDate: string;
+  startDate?: string;
   endDate?: string;
+  dateText?: string;
+  sortDate?: string;
+  tbc?: boolean;
   time?: string;
   place: string;
   url?: string;
 };
 
+function orderDate(event: StudioEvent) {
+  return event.startDate ?? event.sortDate ?? "9999-12-31";
+}
+
+function lastDate(event: StudioEvent) {
+  return event.endDate ?? event.startDate ?? event.sortDate ?? "9999-12-31";
+}
+
 const studioEvents = (eventData as StudioEvent[])
   .slice()
-  .sort((a, b) => a.startDate.localeCompare(b.startDate));
+  .sort((a, b) => orderDate(a).localeCompare(orderDate(b)));
 
 function todayInStockholm() {
   // en-CA gives YYYY-MM-DD, which compares correctly as a string.
@@ -69,7 +84,7 @@ function todayInStockholm() {
 /** Events that have not finished yet (an event stays listed through its last day). */
 export function getUpcomingEvents() {
   const today = todayInStockholm();
-  return studioEvents.filter((event) => (event.endDate ?? event.startDate) >= today);
+  return studioEvents.filter((event) => lastDate(event) >= today);
 }
 
 function formatDay(date: string, withYear: boolean) {
@@ -85,8 +100,9 @@ function formatDay(date: string, withYear: boolean) {
   return withYear ? `${day} ${part("year")}` : day;
 }
 
-/** "Sat 12 Dec 2026" or "Sat 19 Dec – Sun 20 Dec 2026". */
+/** "Sat 12 Dec 2026", "Sat 8 May – Sun 9 May 2027", or the event's dateText. */
 export function formatEventDates(event: StudioEvent) {
+  if (!event.startDate) return event.dateText ?? "Date to be announced";
   if (!event.endDate || event.endDate === event.startDate) return formatDay(event.startDate, true);
   return `${formatDay(event.startDate, false)} – ${formatDay(event.endDate, true)}`;
 }

@@ -105,12 +105,13 @@ export default function StudioPage() {
         {events.length > 0 ? (
           <ul className="studio-event-list">
             {events.map((event) => (
-              <li key={`${event.name}-${event.startDate}`}>
+              <li key={`${event.name}-${event.startDate ?? event.sortDate}`} className={event.tbc ? "studio-event-tbc" : undefined}>
                 <p className="studio-event-date">{formatEventDates(event)}{event.time ? ` · ${event.time}` : ""}</p>
                 <h3>
                   {event.url ? (
                     <a href={event.url} target="_blank" rel="noreferrer">{event.name} <ArrowUpRight size={18} /></a>
                   ) : event.name}
+                  {event.tbc && <span className="studio-event-tbc-label"> (TBC)</span>}
                 </h3>
                 <p className="studio-event-place"><MapPin size={15} /> {event.place}</p>
               </li>
