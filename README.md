@@ -7,8 +7,7 @@ This Next.js project uses Snugspell Studio as the main website and keeps Iris’
 - `/` — Snugspell Studio home
 - `/portfolio` — Iris’s personal portfolio
 - `/studio` — alternate route to the Snugspell Studio home
-- `/studio/shop` — collection preview and future checkout links
-- `/studio/shop/[slug]` — full product detail pages
+- `/studio/shop` and `/studio/shop/[slug]` — redirect to the Artist Alley shop (https://artistalley.org/@snugspell-studio)
 - `/studio/policies` — shipping, returns, sales terms, product notice, and privacy draft
 - `/studio/admin` — private, password-protected catalog drafting tool (intentionally omitted from public navigation)
 
@@ -20,7 +19,18 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Catalog workflow
+## Shop link and markets
+
+- The shop link used in the header, home page, footer and policies is `shopUrl` in `lib/studio.ts`.
+- Upcoming markets are listed in `content/studio-events.json`. Add one entry per event:
+
+  ```json
+  { "name": "Market name", "startDate": "2027-03-20", "endDate": "2027-03-21", "time": "11:00–16:00", "place": "Venue, Stockholm", "url": "https://..." }
+  ```
+
+  `endDate`, `time` and `url` are optional. Past events disappear from the home page automatically (the page re-renders hourly).
+
+## Catalog workflow (no longer used on public pages)
 
 The public studio pages read products from `content/studio-products.json`. The catalog manager can draft, preview, and export a replacement file with that exact name.
 

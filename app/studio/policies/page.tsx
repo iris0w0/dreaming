@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { AlertCircle, ArrowUpRight } from "lucide-react";
 import { studioDetails } from "@/lib/studio";
 
@@ -20,7 +19,7 @@ export default function PoliciesPage() {
       <section className="studio-legal-hero">
         <p className="studio-kicker">Plain-language shop information</p>
         <h1>Shipping & policies</h1>
-        <p>Last reviewed: 11 September 2026</p>
+        <p>Last reviewed: 8 December 2026</p>
       </section>
 
       {legalMissing && (
@@ -43,33 +42,35 @@ export default function PoliciesPage() {
           <section id="shipping">
             <p className="studio-kicker">01 · Delivery</p>
             <h2>Shipping across Europe</h2>
-            <p>Snugspell Studio ships from Stockholm, Sweden, to the European destinations shown at checkout. If a country is not available in the checkout country list, an order cannot currently be accepted for that destination.</p>
+            <p>Orders and commissions are placed through our <a className="studio-inline-link" href={studioDetails.shopUrl} target="_blank" rel="noreferrer">Artist Alley shop</a>. Snugspell Studio ships from Stockholm, Sweden, to Sweden and the European destinations shown there. If a country is not offered, we can’t currently accept an order for it.</p>
             <h3>Processing and delivery</h3>
-            <p>Each product page will state whether an item is ready to ship or made to order, together with its estimated preparation time. A delivery estimate and price will be displayed before payment. Delays caused by carriers, customs, extreme weather, or incorrect address information can fall outside the studio’s control, but we will help investigate.</p>
+            <p>Each listing states whether an item is ready to ship or made to order, together with its estimated preparation time. A delivery estimate and price will be displayed before payment. Delays caused by carriers, customs, extreme weather, or incorrect address information can fall outside the studio’s control, but we will help investigate.</p>
             <h3>Charges, tracking, and customs</h3>
-            <p>Shipping is charged separately unless a listing says otherwise. The exact delivery price and available PostNord method are calculated at checkout after the customer enters the delivery address, using the destination, parcel dimensions, and final packed weight. No shipping charge is added before it is shown and accepted. Tracking is included when supported by the selected service.</p>
+            <p>Shipping is charged separately unless a listing says otherwise. The delivery price is shown at checkout for the customer’s destination. No shipping charge is added before it is shown and accepted. Tracking is included when supported by the selected service.</p>
             <p>Orders sent to European countries outside the EU may incur import VAT, duties, or handling charges collected by local authorities or the carrier; these are the customer’s responsibility unless checkout explicitly says they are prepaid.</p>
             <h3>Damage or loss</h3>
             <p>Please contact us promptly with the order reference and clear photos of the item and packaging. Snugspell Studio remains responsible for the parcel until it is delivered when the studio selected the carrier.</p>
           </section>
 
           <section id="returns">
-            <p className="studio-kicker">02 · Change of mind & problems</p>
-            <h2>Returns, withdrawal, and faulty goods</h2>
-            <p>Consumers buying online generally have 14 days from receiving the goods to notify us that they are withdrawing from the purchase, without giving a reason. After notifying us, return the item within 14 days. Contact <a className="studio-inline-link" href={`mailto:${studioDetails.email}`}>{studioDetails.email}</a> before sending anything back.</p>
-            <p>Unless the item is faulty or we agree otherwise, the customer pays the direct return shipping cost. Returned goods should be safely packed and handled only as much as necessary to inspect them. A deduction may be made for diminished value caused by additional handling.</p>
-            <p>We will refund eligible payments, including the cost of the least expensive standard outbound delivery option offered, within 14 days of the withdrawal notice. We may wait until the goods arrive back or until proof of return is provided.</p>
-            <h3>Personalised work</h3>
-            <p>The withdrawal right may not apply to goods made to the customer’s specifications or clearly personalised. This exception will be stated clearly before an order is placed; merely being handmade or made after ordering does not automatically remove the right of withdrawal.</p>
+            <p className="studio-kicker">02 · Cancelling & returns</p>
+            <h2>Cancellations, returns, and faulty goods</h2>
+            <h3>Cancelling an order</h3>
+            <p>You can cancel an order and get a full refund until we start making it, or, for a ready-made item, until it has been shipped. Contact us at <a className="studio-inline-link" href={`mailto:${studioDetails.email}`}>{studioDetails.email}</a> or message us on Artist Alley.</p>
+            <h3>Commissions and custom work</h3>
+            <p>Commissions and other items made to your specifications or clearly personalised, such as a crocheted version of a character you choose, are not covered by the 14-day right of withdrawal. Once we have started making a custom piece, it can’t be cancelled or returned because you changed your mind. This doesn’t affect your rights if the item is faulty or not as described.</p>
+            <h3>Ready-made items</h3>
+            <p>For ready-made items that are not personalised, you have 14 days from receiving the goods to tell us that you want to withdraw from the purchase, without giving a reason. After telling us, return the item within 14 days. Please contact us before sending anything back.</p>
+            <p>Unless the item is faulty or we agree otherwise, you pay the return shipping. Pack returned goods safely and handle them only as much as needed to inspect them; we may deduct for reduced value caused by further handling. We refund eligible payments, including the cheapest standard delivery option offered, within 14 days of your withdrawal notice. We may wait until the item arrives back or you send proof of return.</p>
             <h3>Faulty or incorrect items</h3>
-            <p>Withdrawal rights are separate from legal rights when an item is faulty, damaged, or not as described. Contact us with the order details so that we can offer an appropriate remedy. EU consumers have a minimum two-year legal guarantee for faulty goods, and national law may provide longer protection.</p>
+            <p>If an item is faulty, damaged, or not as described, contact us with the order details so that we can offer an appropriate remedy. This applies to custom work too. EU consumers have a minimum two-year legal guarantee for faulty goods, and national law may provide longer protection.</p>
           </section>
 
           <section id="terms">
             <p className="studio-kicker">03 · Contract</p>
             <h2>Terms of sale</h2>
             <p><strong>Seller:</strong> {studioDetails.legalName}, organisation number {studioDetails.organisationNumber}, VAT number {studioDetails.vatNumber}, based in {studioDetails.location}. Customer service: {studioDetails.email}. Return address: {studioDetails.returnAddress}.</p>
-            <p>Product pages describe the item’s main characteristics, total price in SEK including applicable VAT, available delivery methods, and any extra charges. Images are illustrative; handmade items can have small variations that do not affect their intended function. An order becomes binding when payment is completed and an order confirmation is issued, subject to stock and payment verification.</p>
+            <p>Listings describe the item’s main characteristics, total price including applicable VAT, available delivery methods, and any extra charges. Images are illustrative; handmade items can have small variations that do not affect their intended function. An order becomes binding when payment is completed and an order confirmation is issued, subject to stock and payment verification.</p>
             <p>If an obvious pricing or inventory error prevents fulfilment, we will contact the customer and refund any payment. Unless another time is agreed, goods will be delivered without undue delay and no later than 30 days after the contract is made.</p>
             <p>These terms do not limit mandatory consumer rights. Swedish law applies, while consumers retain any mandatory protection available in their country of residence. Please contact us first so we can try to resolve a complaint.</p>
           </section>
@@ -102,8 +103,8 @@ export default function PoliciesPage() {
             <div><dt>Email</dt><dd><a href={`mailto:${studioDetails.email}`}>{studioDetails.email}</a></dd></div>
             <div><dt>Return address</dt><dd>{studioDetails.returnAddress}</dd></div>
           </dl>
-          <a href="https://www.instagram.com/snugspell_studio/" target="_blank" rel="noreferrer">Studio updates <ArrowUpRight size={15} /></a>
-          <Link href="/studio/shop">Back to shop</Link>
+          <a href={studioDetails.instagram} target="_blank" rel="noreferrer">Studio updates <ArrowUpRight size={15} /></a>
+          <a href={studioDetails.shopUrl} target="_blank" rel="noreferrer">Artist Alley shop <ArrowUpRight size={15} /></a>
         </aside>
       </div>
     </main>

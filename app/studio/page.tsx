@@ -1,71 +1,70 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Gamepad2, Heart, MapPin, PackageCheck, PenTool, Sparkles } from "lucide-react";
-import ProductCard from "@/components/studio/ProductCard";
-import { publicStudioProducts, studioDetails } from "@/lib/studio";
+import { ArrowUpRight, CalendarDays, Gamepad2, MapPin, PenTool, Scissors } from "lucide-react";
+import { formatEventDates, getUpcomingEvents, studioDetails } from "@/lib/studio";
 
-const practices = [
+// Re-render hourly so finished markets drop off the list without a redeploy.
+export const revalidate = 3600;
+
+const work = [
   {
-    icon: Heart,
-    number: "01",
-    title: "Handmade characters",
-    copy: "Crochet miniatures and soft story objects, made slowly in small quantities rather than mass-produced.",
+    icon: Scissors,
+    title: "Micro crochet",
+    copy: "Keychains, flower earrings and bracelets, hats, small amigurumi, and accessories for people and pets. Most of it is made with tiny hooks and lace thread.",
   },
   {
     icon: Gamepad2,
-    number: "02",
-    title: "Original games",
-    copy: "Playful systems and intimate worlds designed around emotion, conversation, and curious constraints.",
+    title: "Games",
+    copy: "Small games of our own. Some of them are in Iris’s portfolio.",
   },
   {
     icon: PenTool,
-    number: "03",
-    title: "Game design support",
-    copy: "Clear documentation, systems thinking, feature design, and practical creative collaboration for teams.",
+    title: "Game design help",
+    copy: "Design documents, systems and feature design for teams that need an extra designer for a while.",
   },
 ];
 
 export default function StudioPage() {
+  const events = getUpcomingEvents();
+
   return (
     <main>
       <section className="studio-hero">
         <div className="studio-hero-copy">
-          <p className="studio-kicker"><Sparkles size={15} /> Independent creative studio · Stockholm</p>
-          <h1>Small worlds,<br />made to feel <em>close.</em></h1>
+          <p className="studio-kicker">Snugspell Studio · Stockholm</p>
+          <h1>Tiny crochet,<br />made <em>by hand.</em></h1>
           <p className="studio-lede">
-            Snugspell Studio brings together original games, thoughtful design work, and handmade characters inspired by nature, play, and storytelling.
+            I’m Iris. I crochet small things: accessories, little animals, and characters from anime and games. I also design games.
           </p>
           <div className="studio-actions">
-            <Link className="studio-button studio-button-primary" href="/studio/shop">
-              Preview the shop <ArrowRight size={18} />
-            </Link>
-            <a className="studio-button studio-button-quiet" href={studioDetails.instagram} target="_blank" rel="noreferrer">
-              Follow the studio
+            <a className="studio-button studio-button-primary" href={studioDetails.shopUrl} target="_blank" rel="noreferrer">
+              Shop on Artist Alley <ArrowUpRight size={18} />
+            </a>
+            <a className="studio-button studio-button-quiet" href="#events">
+              Where to find us
             </a>
           </div>
         </div>
         <div className="studio-hero-visual">
-          <div className="studio-orbit-note studio-orbit-note-top">Made by hand</div>
           <Image
             src="/images/art_works/art_7.png"
-            alt="A collection of small handmade crochet characters in a soft green landscape"
+            alt="Small handmade crochet characters"
             fill
             priority
             sizes="(max-width: 900px) 92vw, 46vw"
           />
-          <div className="studio-orbit-note studio-orbit-note-bottom"><MapPin size={14} /> Stockholm, SE</div>
+          <div className="studio-orbit-note studio-orbit-note-bottom"><MapPin size={14} /> Stockholm</div>
         </div>
       </section>
 
-      <section className="studio-manifesto" aria-labelledby="practice-title">
+      <section className="studio-manifesto" aria-labelledby="work-title">
         <div className="studio-section-heading">
-          <p className="studio-kicker">One studio, three ways of making</p>
-          <h2 id="practice-title">A practice built around play and care.</h2>
+          <p className="studio-kicker">What we do</p>
+          <h2 id="work-title">Crochet, games, and some design work.</h2>
         </div>
         <div className="studio-practice-grid">
-          {practices.map(({ icon: Icon, number, title, copy }) => (
+          {work.map(({ icon: Icon, title, copy }) => (
             <article key={title}>
-              <div className="studio-practice-top"><span>{number}</span><Icon size={24} /></div>
+              <div className="studio-practice-top"><Icon size={24} /></div>
               <h3>{title}</h3>
               <p>{copy}</p>
             </article>
@@ -73,27 +72,53 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <section className="studio-collection" aria-labelledby="collection-title">
-        <div className="studio-section-heading studio-section-heading-row">
-          <div>
-            <p className="studio-kicker">First collection preview</p>
-            <h2 id="collection-title">Meet the tiny spellkeepers.</h2>
-          </div>
-          <Link href="/studio/shop">Shop information <ArrowRight size={17} /></Link>
+      <section className="studio-commission" aria-labelledby="commission-title">
+        <div className="studio-commission-image">
+          <Image src="/images/art_works/art_8.png" alt="A pair of crocheted characters" fill sizes="(max-width: 900px) 92vw, 40vw" />
         </div>
-        <div className="studio-product-grid">
-          {publicStudioProducts.map((product) => <ProductCard product={product} key={product.id} />)}
+        <div>
+          <p className="studio-kicker">Shop & commissions</p>
+          <h2 id="commission-title">Your character, in crochet.</h2>
+          <p>
+            Send us pictures of a character you love, from an anime, a game, or your oshi, and we’ll make a small crocheted version. Current prices, open slots and finished pieces are on our Artist Alley page.
+          </p>
+          <p>We ship from Stockholm to Sweden and the rest of Europe.</p>
+          <div className="studio-actions">
+            <a className="studio-button studio-button-primary" href={studioDetails.shopUrl} target="_blank" rel="noreferrer">
+              Go to our Artist Alley page <ArrowUpRight size={18} />
+            </a>
+            <a className="studio-button studio-button-quiet" href={studioDetails.instagram} target="_blank" rel="noreferrer">
+              Ask on Instagram
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="studio-shipping-callout">
-        <div className="studio-shipping-icon"><PackageCheck size={34} /></div>
-        <div>
-          <p className="studio-kicker">From Stockholm to your doorstep</p>
-          <h2>Europe-wide shipping, packed with care.</h2>
-          <p>Enter the delivery address at checkout to see the available destination and exact delivery price before payment. Tracking will be offered whenever the selected service supports it.</p>
+      <section className="studio-events" id="events" aria-labelledby="events-title">
+        <div className="studio-section-heading">
+          <p className="studio-kicker"><CalendarDays size={15} /> Markets & fairs</p>
+          <h2 id="events-title">Where to find us.</h2>
         </div>
-        <Link className="studio-button studio-button-light" href="/studio/policies#shipping">Read shipping details</Link>
+        {events.length > 0 ? (
+          <ul className="studio-event-list">
+            {events.map((event) => (
+              <li key={`${event.name}-${event.startDate}`}>
+                <p className="studio-event-date">{formatEventDates(event)}{event.time ? ` · ${event.time}` : ""}</p>
+                <h3>
+                  {event.url ? (
+                    <a href={event.url} target="_blank" rel="noreferrer">{event.name} <ArrowUpRight size={18} /></a>
+                  ) : event.name}
+                </h3>
+                <p className="studio-event-place"><MapPin size={15} /> {event.place}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="studio-event-empty">No markets booked right now.</p>
+        )}
+        <p className="studio-event-footnote">
+          New dates go up on <a className="studio-inline-link" href={studioDetails.instagram} target="_blank" rel="noreferrer">Instagram</a> first.
+        </p>
       </section>
     </main>
   );

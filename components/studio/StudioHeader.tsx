@@ -1,11 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, Home, Sparkles, Store } from "lucide-react";
-
-const links = [
-  { href: "/", label: "Studio", icon: Home },
-  { href: "/studio/shop", label: "Shop", icon: Store },
-  { href: "/studio/policies", label: "Policies", icon: FileText },
-];
+import { ArrowUpRight, CalendarDays, FileText, Home, Sparkles, Store } from "lucide-react";
+import { studioDetails } from "@/lib/studio";
 
 export default function StudioHeader() {
   return (
@@ -15,12 +10,22 @@ export default function StudioHeader() {
         <span>Snugspell Studio</span>
       </Link>
       <nav className="studio-nav" aria-label="Studio navigation">
-        {links.map(({ href, label, icon: Icon }) => (
-          <Link href={href} key={href} aria-label={label}>
-            <Icon size={19} aria-hidden="true" />
-            <span>{label}</span>
-          </Link>
-        ))}
+        <Link href="/" aria-label="Studio">
+          <Home size={19} aria-hidden="true" />
+          <span>Studio</span>
+        </Link>
+        <a href={studioDetails.shopUrl} target="_blank" rel="noreferrer" aria-label="Shop on Artist Alley">
+          <Store size={19} aria-hidden="true" />
+          <span>Shop</span>
+        </a>
+        <Link href="/#events" aria-label="Markets">
+          <CalendarDays size={19} aria-hidden="true" />
+          <span>Markets</span>
+        </Link>
+        <Link href="/studio/policies" aria-label="Policies">
+          <FileText size={19} aria-hidden="true" />
+          <span>Policies</span>
+        </Link>
       </nav>
       <Link className="studio-personal-link" href="/portfolio">
         Iris’s portfolio <ArrowUpRight size={15} />

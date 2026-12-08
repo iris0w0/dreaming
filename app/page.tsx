@@ -3,10 +3,13 @@ import StudioFooter from "@/components/studio/StudioFooter";
 import StudioHeader from "@/components/studio/StudioHeader";
 import StudioPage from "./studio/page";
 
+// Re-render hourly so finished markets drop off the list without a redeploy.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Snugspell Studio",
   description:
-    "Original games, thoughtful design, and handmade characters from Snugspell Studio in Stockholm.",
+    "Micro crochet, custom crochet characters and small games by Snugspell Studio in Stockholm.",
 };
 
 export default function HomePage() {
