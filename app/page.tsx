@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CursorTrail from "@/components/studio/CursorTrail";
 import StudioFooter from "@/components/studio/StudioFooter";
 import StudioHeader from "@/components/studio/StudioHeader";
 import StudioPage from "./studio/page";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="studio-shell">
+      <CursorTrail />
       <StudioHeader />
       <StudioPage />
       <StudioFooter />

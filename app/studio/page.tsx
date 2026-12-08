@@ -1,6 +1,10 @@
 import Image from "next/image";
 import { ArrowUpRight, CalendarDays, Gamepad2, MapPin, PenTool, Scissors } from "lucide-react";
+import CommissionGallery, { type GalleryImage } from "@/components/studio/CommissionGallery";
+import galleryData from "@/content/studio-gallery.json";
 import { formatEventDates, getUpcomingEvents, studioDetails } from "@/lib/studio";
+
+const galleryImages = galleryData as GalleryImage[];
 
 // Re-render hourly so finished markets drop off the list without a redeploy.
 export const revalidate = 3600;
@@ -14,7 +18,7 @@ const work = [
   {
     icon: Gamepad2,
     title: "Games",
-    copy: "Small games of our own. Some of them are in Iris’s portfolio.",
+    copy: "Small games of my own. Some of them are in my portfolio.",
   },
   {
     icon: PenTool,
@@ -40,25 +44,26 @@ export default function StudioPage() {
               Shop on Artist Alley <ArrowUpRight size={18} />
             </a>
             <a className="studio-button studio-button-quiet" href="#events">
-              Where to find us
+              Where to find me
             </a>
           </div>
         </div>
-        <div className="studio-hero-visual">
+        <div className="studio-hero-avatar">
           <Image
-            src="/images/art_works/art_7.png"
-            alt="Small handmade crochet characters"
-            fill
+            src="/images/iris-avatar.png"
+            alt="Iris’s character crocheting a small bear at her laptop"
+            width={894}
+            height={863}
             priority
-            sizes="(max-width: 900px) 92vw, 46vw"
+            sizes="(max-width: 860px) 340px, 560px"
           />
-          <div className="studio-orbit-note studio-orbit-note-bottom"><MapPin size={14} /> Stockholm</div>
+          <div className="studio-orbit-note studio-avatar-tag"><MapPin size={14} /> Stockholm</div>
         </div>
       </section>
 
       <section className="studio-manifesto" aria-labelledby="work-title">
         <div className="studio-section-heading">
-          <p className="studio-kicker">What we do</p>
+          <p className="studio-kicker">What I do</p>
           <h2 id="work-title">Crochet, games, and some design work.</h2>
         </div>
         <div className="studio-practice-grid">
@@ -73,19 +78,17 @@ export default function StudioPage() {
       </section>
 
       <section className="studio-commission" aria-labelledby="commission-title">
-        <div className="studio-commission-image">
-          <Image src="/images/art_works/art_8.png" alt="A pair of crocheted characters" fill sizes="(max-width: 900px) 92vw, 40vw" />
-        </div>
+        <CommissionGallery images={galleryImages} />
         <div>
           <p className="studio-kicker">Shop & commissions</p>
           <h2 id="commission-title">Your character, in crochet.</h2>
           <p>
-            Send us pictures of a character you love, from an anime, a game, or your oshi, and we’ll make a small crocheted version. Current prices, open slots and finished pieces are on our Artist Alley page.
+            Send me pictures of a character you love, from an anime, a game, or your oshi, and I’ll make a small crocheted version. Current prices, open slots and finished pieces are on my Artist Alley page.
           </p>
-          <p>We ship from Stockholm to Sweden and the rest of Europe.</p>
+          <p>I ship from Stockholm to Sweden and the rest of Europe.</p>
           <div className="studio-actions">
             <a className="studio-button studio-button-primary" href={studioDetails.shopUrl} target="_blank" rel="noreferrer">
-              Go to our Artist Alley page <ArrowUpRight size={18} />
+              Go to my Artist Alley page <ArrowUpRight size={18} />
             </a>
             <a className="studio-button studio-button-quiet" href={studioDetails.instagram} target="_blank" rel="noreferrer">
               Ask on Instagram
@@ -97,7 +100,7 @@ export default function StudioPage() {
       <section className="studio-events" id="events" aria-labelledby="events-title">
         <div className="studio-section-heading">
           <p className="studio-kicker"><CalendarDays size={15} /> Markets & fairs</p>
-          <h2 id="events-title">Where to find us.</h2>
+          <h2 id="events-title">Where to find me.</h2>
         </div>
         {events.length > 0 ? (
           <ul className="studio-event-list">

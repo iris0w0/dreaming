@@ -30,6 +30,16 @@ Open `http://localhost:3000`.
 
   `endDate`, `time` and `url` are optional. Past events disappear from the home page automatically (the page re-renders hourly).
 
+## Crochet photo gallery
+
+The swipeable gallery next to the commission text reads `content/studio-gallery.json`. To add a photo, put it in `public/images/` and add an entry:
+
+```json
+{ "src": "/images/your-photo.jpg", "alt": "Short description of the photo" }
+```
+
+The order in the file is the order in the gallery.
+
 ## Catalog workflow (no longer used on public pages)
 
 The public studio pages read products from `content/studio-products.json`. The catalog manager can draft, preview, and export a replacement file with that exact name.

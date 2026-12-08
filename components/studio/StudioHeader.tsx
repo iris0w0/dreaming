@@ -1,13 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, FileText, Home, Sparkles, Store } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText, Home, Store } from "lucide-react";
 import { studioDetails } from "@/lib/studio";
 
 export default function StudioHeader() {
   return (
     <header className="studio-header">
       <Link className="studio-wordmark" href="/" aria-label="Snugspell Studio home">
-        <span className="studio-mark" aria-hidden="true"><Sparkles size={18} /></span>
-        <span>Snugspell Studio</span>
+        <Image src="/images/snugspell-logo.png" alt="Snugspell Studio" width={514} height={169} priority />
       </Link>
       <nav className="studio-nav" aria-label="Studio navigation">
         <Link href="/" aria-label="Studio">
