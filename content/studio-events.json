@@ -25,17 +25,31 @@
     "tbc": true
   },
   {
+    "name": "Malmö Game Week",
+    "startDate": "2027-09-11",
+    "endDate": "2027-09-12",
+    "place": "Malmömässan, Malmö",
+    "tbc": true
+  },
+  {
     "name": "Comic Con Stockholm Winter",
-    "dateText": "Autumn 2027",
-    "sortDate": "2027-11-15",
-    "place": "Stockholm",
+    "startDate": "2027-11-05",
+    "endDate": "2027-11-07",
+    "place": "Stockholmsmässan, Stockholm",
     "tbc": true
   },
   {
     "name": "DreamHack Stockholm",
-    "dateText": "Late 2027",
-    "sortDate": "2027-12-15",
-    "place": "Stockholm",
+    "startDate": "2027-12-03",
+    "endDate": "2027-12-05",
+    "place": "Stockholmsmässan, Stockholm",
+    "tbc": true
+  },
+  {
+    "name": "Comic Con Denmark",
+    "dateText": "November 2027",
+    "sortDate": "2027-11-30",
+    "place": "Bella Center, Copenhagen",
     "tbc": true
   }
 ]

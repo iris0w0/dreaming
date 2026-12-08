@@ -96,7 +96,8 @@ function formatDay(date: string, withYear: boolean) {
     timeZone: "UTC",
   }).formatToParts(new Date(`${date}T12:00:00Z`));
   const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  const day = `${part("weekday")} ${part("day")} ${part("month")}`;
+  // Some browsers write September as "Sept"; keep every month to three letters.
+  const day = `${part("weekday")} ${part("day")} ${part("month").slice(0, 3)}`;
   return withYear ? `${day} ${part("year")}` : day;
 }
 
