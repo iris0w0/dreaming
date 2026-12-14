@@ -106,30 +106,28 @@ const toolIcons: Record<string, React.ReactNode> = {
 
 const workExperienceData: WorkExperience[] = [
     {
-        title: 'Founder (Full-time)',
+        title: 'Founder & Owner',
         company: 'Snugspell Studio',
         location: 'Stockholm, Sweden',
         duration: 'Sep 2025 - Present',
         description: [
-            'Leading the development of original game projects and interactive experiences.',
-            'Providing game design consultancy for international clients.',
-            'Designing and creating handcrafted products inspired by games, anime, nature, and storytelling.',
-            'Developing Snugspell Studio’s brand identity, marketing strategy, and online presence.',
-            'Managing business operations, partnerships, events, and product sales.',
+            'Consult on systems, level design, and documentation for client games: an employee-training game, a multiplayer strategy game, and a promotional game.',
+            'Developing Lost Yarnkeepers: Stockholm Stories, a crochet-themed collecting puzzle adventure with several hundred Steam wishlists ahead of release.',
+            'Design, price, and sell micro-crochet goods and custom character figures at conventions such as DreamHack Stockholm, on Artist Alley, and through Instagram commissions.',
         ],
     },
     {
-        title: 'Game Designer (Full-time)',
+        title: 'Game Designer & Project Manager (Full-time)',
         company: 'Gamescan Stockholm Studios/Metaking Studio',
         location: 'Stockholm, Sweden',
         duration: 'Nov 2023 - Jun 2026',
         description: [
-            'Delivered core gameplay, progression, mechanics, and economy systems for live game BLOCKLORDS (30K+ players), collaborating with the Game Director and cross-functional teams using Miro, Google Suite, Figma, and Unity to drive features from concept to implementation.',
-            'Planned and tracked production via Jira and Trello, facilitating sprint planning and managing cross-team dependencies.',
-            'Created and maintained design documentation; ensured clarity and consistency across teams.',
-            'Led design reviews, gameplay explanation, and QA meetings to align expectations and improve release quality.',
-            'Used player data and community feedback to iterate and optimize gameplay features.',
-            'Stayed current with LiveOps and core game design trends to ensure continuous gameplay evolution.',
+            'Owned core gameplay, progression, and economy systems for the live game BLOCKLORDS (30K+ players), taking features from concept to release with the Game Director and cross-functional teams.',
+            'Reworked the season system in my first month, lifting revenue 780%, retention 220%, and new players 610% over the previous season.',
+            'Designed shop products, bundles, and pricing, reward systems for new features, and Steam launch events.',
+            'Planned and tracked production in Jira and Trello, ran sprint planning, and managed cross-team dependencies.',
+            'Wrote and maintained design documentation; led design reviews and QA meetings to raise release quality.',
+            'Used player data and community feedback to prioritize and tune features after release.',
         ],
     },
     {
@@ -139,9 +137,8 @@ const workExperienceData: WorkExperience[] = [
         duration: 'Mar 2022 - Jul 2022',
         description: [
             'Ran cross-platform campaigns (RedNote, Weibo, TapTap) for XD Town, growing visibility and engagement.',
-            'Provided problem solutions based on user feedback and worked with the development team to incorporate user-centric solutions.',
-            'Built and nurtured an active player community through events, interactions, and influencer collaborations.',
-            'Oversaw projects with outsourced artists, ensuring quality, timeliness, and budget alignment.',
+            'Turned player feedback into fixes and improvements together with the development team.',
+            'Managed outsourced artists, keeping their work on quality, schedule, and budget.',
         ],
     },
     {
@@ -150,28 +147,10 @@ const workExperienceData: WorkExperience[] = [
         location: 'Shanghai, China',
         duration: 'Jun 2021 - Mar 2022',
         description: [
-            'Managed Final Fantasy XIV China’s official RedNote account, increasing followers by 450% in four months.',
-            'Used performance data to adjust content strategy, boosting engagement and reach.',
-            'Collaborated with marketing and dev teams to create consistent messaging across channels.',
-            'Executed online campaigns and community events, contributing to user acquisition growth.',
-        ],
-    },
-    {
-        title: 'Assistant to the registrar (Intern)',
-        company: 'Taicang Library',
-        location: 'Suzhou, China',
-        duration: 'Feb 2021 - May 2021',
-        description: [
-            'Assisted with exhibitions, data collection, and various curatorial tasks.',
-        ],
-    },
-    {
-        title: 'Assistant to the registrar (Intern)',
-        company: 'Xiamen Powerlong Art Center',
-        location: 'Xiamen, China',
-        duration: 'Sep 2019 - Jan 2020',
-        description: [
-            'Assisted with exhibitions, data collection, and various curatorial tasks.',
+            'Grew Final Fantasy XIV China’s official RedNote account by 450% in four months.',
+            'Adjusted the content strategy based on performance data, raising engagement and reach.',
+            'Aligned messaging across channels with the marketing and development teams.',
+            'Ran online campaigns and community events that contributed to user acquisition.',
         ],
     },
 ];
