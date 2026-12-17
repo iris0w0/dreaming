@@ -1,35 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, FileText, Home, Store } from "lucide-react";
-import { studioDetails } from "@/lib/studio";
+import { ArrowUpRight, CalendarDays, FileText, Scissors, Store } from "lucide-react";
+import { copy, localizedPaths } from "@/lib/i18n";
+import { studioDetails, type SiteLang } from "@/lib/studio";
 
-export default function StudioHeader() {
+type Props = {
+  lang?: SiteLang;
+  /** Where the language switch goes: the same page in the other language. */
+  switchHref?: string;
+};
+
+export default function StudioHeader({ lang = "en", switchHref }: Props) {
+  const t = copy[lang].nav;
+  const home = localizedPaths.home[lang];
+  const other = lang === "en" ? "sv" : "en";
+  // ?lang= lets middleware.ts remember the visitor's choice before showing the page.
+  const switchTarget = `${switchHref ?? localizedPaths.home[other]}?lang=${other}`;
+
   return (
     <header className="studio-header">
-      <Link className="studio-wordmark" href="/" aria-label="Snugspell Studio home">
+      <Link className="studio-wordmark" href={home} aria-label={t.home}>
         <Image src="/images/snugspell-logo.png" alt="Snugspell Studio" width={514} height={169} priority />
       </Link>
-      <nav className="studio-nav" aria-label="Studio navigation">
-        <Link href="/" aria-label="Studio">
-          <Home size={19} aria-hidden="true" />
-          <span>Studio</span>
+      <nav className="studio-nav" aria-label={t.label}>
+        <Link href={localizedPaths.commissions[lang]}>
+          <Scissors size={19} aria-hidden="true" />
+          <span>{t.commissions}</span>
         </Link>
-        <a href={studioDetails.shopUrl} target="_blank" rel="noreferrer" aria-label="Shop on Artist Alley">
+        <a href={studioDetails.readyMadeShopUrl} target="_blank" rel="noreferrer" aria-label={t.shopLabel}>
           <Store size={19} aria-hidden="true" />
-          <span>Shop</span>
+          <span>{t.shop}</span>
         </a>
-        <Link href="/#events" aria-label="Markets">
+        <Link href={home === "/" ? "/#events" : `${home}#events`}>
           <CalendarDays size={19} aria-hidden="true" />
-          <span>Markets</span>
+          <span>{t.markets}</span>
         </Link>
-        <Link href="/studio/policies" aria-label="Policies">
+        <Link href="/studio/policies">
           <FileText size={19} aria-hidden="true" />
-          <span>Policies</span>
+          <span>{t.policies}</span>
         </Link>
       </nav>
-      <Link className="studio-personal-link" href="/portfolio">
-        Iris’s portfolio <ArrowUpRight size={15} />
-      </Link>
+      <div className="studio-header-links">
+        <a className="studio-lang-switch" href={switchTarget} hrefLang={other} lang={other} aria-label={t.switchLabel}>
+          {t.switchTo}
+        </a>
+        <Link className="studio-personal-link" href="/portfolio">
+          {t.portfolio} <ArrowUpRight size={15} />
+        </Link>
+      </div>
     </header>
   );
 }

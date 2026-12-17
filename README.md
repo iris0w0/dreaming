@@ -80,3 +80,17 @@ npm run build
 ```
 
 See `TEST_REPORT.md` for the latest completed checks.
+
+## Languages and SEO
+
+- English pages: `/` and `/commissions`. Swedish pages: `/sv` and `/sv/commissions`.
+  All wording lives in `lib/i18n.ts`; commission prices and size live in `commission` in `lib/studio.ts`.
+- `middleware.ts` sends visitors whose browser prefers Swedish to the Swedish page the first time.
+  The EN / SV button in the header saves the visitor's choice in a cookie, so it wins from then on.
+  Search engines are never redirected, and each page lists its other-language version (hreflang).
+- `app/sitemap.ts` and `app/robots.ts` serve `/sitemap.xml` and `/robots.txt`.
+- Share previews use `public/images/og-snugspell.jpg` (1200×630), set in `lib/seo.ts`.
+- Structured data for Google: the studio (`organizationData`) on the home page and the
+  commission service with its price range on the commissions pages, in `lib/structured-data.ts`.
+- For Swedish event dates that are only a month, add `dateTextSv` next to `dateText` in
+  `content/studio-events.json` (e.g. `"dateTextSv": "juli 2027"`).

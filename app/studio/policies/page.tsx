@@ -4,6 +4,7 @@ import { studioDetails } from "@/lib/studio";
 export const metadata = {
   title: "Shipping & shop policies",
   description: "Shipping, returns, terms, product information, and privacy for Snugspell Studio.",
+  alternates: { canonical: "/studio/policies" },
 };
 
 const legalMissing = Object.values({

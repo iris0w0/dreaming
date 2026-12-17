@@ -757,10 +757,10 @@ const App = () => {
 
     //cards
     const homeCards = [
-        { id: 'home1', imageSrc: '/images/home_cards/game_designer.png' },
-        { id: 'home2', imageSrc: '/images/home_cards/project_manager.png' },
-        { id: 'home3', imageSrc: '/images/home_cards/community_manager.png' },
-        { id: 'home4', imageSrc: '/images/home_cards/artist.png' },
+        { id: 'home1', imageSrc: '/images/home_cards/game_designer.png', alt: 'Game designer card' },
+        { id: 'home2', imageSrc: '/images/home_cards/project_manager.png', alt: 'Project manager card' },
+        { id: 'home3', imageSrc: '/images/home_cards/community_manager.png', alt: 'Community manager card' },
+        { id: 'home4', imageSrc: '/images/home_cards/artist.png', alt: 'Artist card' },
         ];
 
     return (
@@ -869,6 +869,7 @@ const App = () => {
 
                 {/* 名字和按钮在下 */}
                 <div className="flex flex-col items-center" style={{ pointerEvents: 'auto', marginBottom: '10px' }}>
+                    <h1 className="flex flex-col items-center" style={{ margin: 0 }}>
                     <span
                     className="font-k2d-bold"
                     style={{
@@ -893,6 +894,7 @@ const App = () => {
                     >
                     Iris
                     </span>
+                    </h1>
                         <a
                     href="/resume/jingyi_zhang_resume.pdf"
                     download="Jingyi_Zhang_Resume.pdf"
@@ -1078,7 +1080,7 @@ const App = () => {
             <div key={art.id} className={`rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden font-k2d-regular ${art.aspectRatio}`} style={{ backgroundColor: colors.accent2 }}>
                 <img
                     src={art.imageSrc}
-                    alt={art.title}
+                    alt={`${art.description} by Jingyi (Iris) Zhang`}
                     title={art.description}
                     className="w-full h-full object-cover"
                     onError={(e) => {

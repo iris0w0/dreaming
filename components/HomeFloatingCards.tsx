@@ -3,6 +3,7 @@ import React, { useRef, useEffect, useState } from 'react';
 interface FloatingCard {
   id: string;
   imageSrc: string;
+  alt?: string;
 }
 
 interface HomeFloatingCardsProps {
@@ -143,7 +144,7 @@ const HomeFloatingCards: React.FC<HomeFloatingCardsProps> = ({
         >
           <img
             src={card.imageSrc}
-            alt={card.id}
+            alt={card.alt ?? ""}
             style={{
               width: '100%',
               height: '100%',

@@ -1,13 +1,23 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import { ogImages } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.snugspellstudio.se"),
   title: {
-    default: "Snugspell Studio",
+    default: "Snugspell Studio – Micro Crochet & Custom Crochet Characters, Stockholm",
     template: "%s · Snugspell Studio",
   },
-  description: "Micro crochet, custom crochet characters and small games by Snugspell Studio in Stockholm.",
+  description:
+    "Handmade micro crochet by Iris in Stockholm: custom crochet anime and game characters, tiny earrings and amigurumi.",
+  applicationName: "Snugspell Studio",
+  openGraph: {
+    type: "website",
+    siteName: "Snugspell Studio",
+    images: ogImages,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

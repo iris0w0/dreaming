@@ -22,7 +22,8 @@
     "dateText": "July 2027",
     "sortDate": "2027-07-31",
     "place": "Linköping University, Linköping",
-    "tbc": true
+    "tbc": true,
+    "dateTextSv": "juli 2027"
   },
   {
     "name": "Malmö Game Week",
@@ -50,6 +51,7 @@
     "dateText": "November 2027",
     "sortDate": "2027-11-30",
     "place": "Bella Center, Copenhagen",
-    "tbc": true
+    "tbc": true,
+    "dateTextSv": "november 2027"
   }
 ]
