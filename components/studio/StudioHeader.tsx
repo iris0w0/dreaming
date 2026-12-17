@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, FileText, Scissors, Store } from "lucide-react";
+import { ArrowUpRight, CalendarDays, FileText, Home, Scissors, Store } from "lucide-react";
 import { copy, localizedPaths } from "@/lib/i18n";
 import { studioDetails, type SiteLang } from "@/lib/studio";
 
@@ -23,6 +23,10 @@ export default function StudioHeader({ lang = "en", switchHref }: Props) {
         <Image src="/images/snugspell-logo.png" alt="Snugspell Studio" width={514} height={169} priority />
       </Link>
       <nav className="studio-nav" aria-label={t.label}>
+        <Link href={home}>
+          <Home size={19} aria-hidden="true" />
+          <span>{t.homeShort}</span>
+        </Link>
         <Link href={localizedPaths.commissions[lang]}>
           <Scissors size={19} aria-hidden="true" />
           <span>{t.commissions}</span>

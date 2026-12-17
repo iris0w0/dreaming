@@ -31,6 +31,7 @@ const en = {
     nav: {
       label: "Studio navigation",
       home: "Snugspell Studio home",
+      homeShort: "Home",
       commissions: "Commissions",
       shop: "Shop",
       shopLabel: "Shop ready-made pieces on Cay Collective",
@@ -146,6 +147,7 @@ const sv: typeof en = {
     nav: {
       label: "Navigering",
       home: "Snugspell Studio, startsidan",
+      homeShort: "Hem",
       commissions: "Beställ",
       shop: "Butik",
       shopLabel: "Köp färdiga saker på Cay Collective",

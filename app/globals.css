@@ -631,3 +631,12 @@ html, body {
   .studio-commissions-grid, .studio-steps ol { grid-template-columns: 1fr; }
   .studio-tier-list li { flex-direction: column; align-items: flex-start; }
 }
+/* The bottom nav is fixed, so keep the header links in the right-hand column */
+.studio-header-links { grid-column: 3; }
+@media (max-width: 980px) {
+  .studio-header-links { grid-column: 2; }
+}
+@media (max-width: 420px) {
+  .studio-nav a { padding: 8px 3px; font-size: .64rem; gap: 4px; }
+  .studio-nav a svg { width: 16px; height: 16px; }
+}
